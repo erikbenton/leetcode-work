@@ -10,9 +10,7 @@ function containsDuplicate(nums: number[]): boolean {
     }
     numCount.set(num, entry + 1);
   }
-
-  const counts = numCount.keys;
-  console.log(counts.length);
+  
   return numCount.size !== nums.length;
 };
 
