@@ -7,7 +7,7 @@
  * @param {string} s
  * @return {number}
  */
-var lengthOfLongestSubstring = function (s) {
+var lengthOfLongestSubstringOld = function (s) {
 
   let left = 0 // left "edge" of the window
   let right = 0 //right "edge" of the window
