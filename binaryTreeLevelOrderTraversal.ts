@@ -37,9 +37,11 @@ function levelOrder(root: TreeNode | null): number[][] {
 
     if (node.left) {
       queue.push({ node: node.left, depth: depth + 1 });
+      children.push(node.left.val);
     }
     if (node.right) {
       queue.push({node: node.right, depth: depth + 1 });
+      children.push(node.right.val);
     }
   }
 
