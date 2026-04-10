@@ -1,38 +1,38 @@
 // https://leetcode.com/problems/course-schedule/
 
-function canFinish(numCourses: number, prerequisites: number[][]): boolean {
-  const courseReq = new Map<number, number[]>();
 
+
+function canFinish(numCourses: number, prerequisites: number[][]): boolean {
+  const courseReq: number[][] = new Array(numCourses).fill([]);
+  
   for (const [course, requirement] of prerequisites) {
-    courseReq.set(course, (courseReq.get(course) ?? []).concat(requirement));
+    courseReq[course] = courseReq[course].concat(requirement);
   }
 
-  const courses = courseReq.keys();
-
-  for (const course of courses) {
-    const visited = new Map<number, boolean>();
-    const possible = prereqsArePossible(course, courseReq, visited);
+  const visited: ('empty' | 'visiting' | 'visited')[] = new Array(numCourses).fill('empty');
+  for (let i = 0; i < courseReq.length; i++) {
+    const possible = prereqsArePossible(i, courseReq, visited);
     if (!possible) return false;
-    courseReq.delete(course);
+    visited[i] ='visited';
   }
 
   return true;
 }
 
-function prereqsArePossible(course: number | undefined, courseReq: Map<number, number[]>, visited: Map<number, boolean>): boolean {
-  if (course === undefined) return true;
-  if (visited.get(course)) return false;
-  visited.set(course, true);
-
-  const prereqs = courseReq.get(course);
-
-  if (!prereqs) return true;
-
+function prereqsArePossible(course: number, courseReq: number[][], visited: ('empty' | 'visiting' | 'visited')[]): boolean {
+  if (visited[course] === 'visiting') return false;
+  if (visited[course] === 'visited') return true;
+  
+  visited[course] = 'visiting';
+  
+  const prereqs = courseReq[course];
+  
   for (const prereq of prereqs) {
     const possible = prereqsArePossible(prereq, courseReq, visited);
     if (!possible) return false;
-    visited.set(prereq, false);
   }
+
+  visited[course] = 'visited';
 
   return true;
 }
