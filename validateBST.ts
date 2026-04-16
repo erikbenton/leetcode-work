@@ -21,8 +21,6 @@ function isValidBST(root: TreeNode | null): boolean {
 function dfsValidBst(node: TreeNode | null, min: number, max: number): boolean {
   if (node === null) return true;
 
-  console.log(node.val, min, max);
-
   if (node.val <= min) return false;
   if (node.val >= max) return false;
 
